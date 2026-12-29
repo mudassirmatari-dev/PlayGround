@@ -1,18 +1,30 @@
-# PlayGround
+# Lanterns of the Shadow Ridge
 
-<!-- omgithub:readme:start -->
-## 🚀 Build, play, and remix with OMGithub
+A browser-playable, stylized 3D adventure vignette. Open `index.html` from a local web server to play (the scene imports Three.js as an ES module from unpkg).
 
-**Created using [OMGithub.com](https://go.ondev.store/).**
+## Run locally
 
-[![OMGithub](https://img.shields.io/badge/OMGithub-Open%20project-orange?style=for-the-badge)](https://go.ondev.store/mudassirmatari-dev/PlayGround)
-[![GitHub](https://img.shields.io/badge/GitHub-Source-181717?logo=github&style=for-the-badge)](https://github.com/mudassirmatari-dev/PlayGround)
+```sh
+python3 -m http.server 3002
+```
 
-- 🎮 [Open the project](https://go.ondev.store/mudassirmatari-dev/PlayGround).
-- ✨ [Remix this project](https://go.ondev.store/mudassirmatari-dev/PlayGround?remix=1).
-- 💻 [Explore the source](https://github.com/mudassirmatari-dev/PlayGround).
-- 🛠️ [Check build runs](https://github.com/mudassirmatari-dev/PlayGround/actions).
-- 🐛 [Report an issue](https://github.com/mudassirmatari-dev/PlayGround/issues).
-- 👤 [Explore the creator's projects](https://go.ondev.store/mudassirmatari-dev).
-- 🌍 [Create with OMGithub](https://go.ondev.store/).
-<!-- omgithub:readme:end -->
+Then open <http://localhost:3002>.
+
+## Chapter 1 · The Whispering Bridge at Dusk
+
+Explore the broken span, listen for Noori’s cues, and choose how to cross. Brave, Smart, and Heart choices lead to distinct story outcomes and status changes. The story pauses after your choice until you elect to continue.
+
+### Controls
+
+- **W A S D** or **Arrow keys** — Move
+- **Mouse drag** — Look around
+- **Shift** — Sprint (uses stamina)
+- **E** — Interact with the rune marker / continue
+- **Q** — Call Noori
+- **1 / 2 / 3** — Choose Brave / Smart / Heart
+- **G** — Open the Field Guide
+- **Touch** — Drag the scene to look; use the on-screen stick and action buttons
+
+## Technical art notes
+
+Procedural Three.js scene with generated cliffs, stone bridge, arch ruins, characters, emissive runes and lanterns, shadows, ACES tone mapping, a perspective follow camera, fog, procedural cloud banks, moving rain and embers, and a synthesized Web Audio ambience score. The Field Guide in-game lists the visual, lighting, camera, audio, and control specification.

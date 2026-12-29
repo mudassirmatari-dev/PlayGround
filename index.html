@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#111827" />
+  <title>Lanterns of the Shadow Ridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="world" aria-label="A 3D view of the Whispering Bridge at dusk"></canvas>
+    <div class="vignette"></div>
+    <div class="grain"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Lanterns of the Shadow Ridge home">
+        <span class="brand-mark">✳</span><span>EMBERFALL <i>STORIES</i></span>
+      </a>
+      <div class="chapter-tag"><span class="live-dot"></span> CHAPTER 01 <b>/</b> THE WHISPERING BRIDGE</div>
+      <button class="icon-button" id="spec-toggle" aria-label="Toggle technical field guide" title="Field guide [G]">⌘ <span>FIELD GUIDE</span></button>
+    </header>
+
+    <section class="scene-heading">
+      <p class="eyebrow"><span>01</span> &nbsp; DUSK · THE SHADOW RIDGE</p>
+      <h1>The Whispering<br><em>Bridge</em> at Dusk</h1>
+      <p class="heading-copy">Somewhere beyond the storm, a light is waiting.<br>First, you must decide how to cross.</p>
+    </section>
+
+    <aside class="status-panel" aria-label="Expedition status">
+      <div class="panel-title"><span>FIELD STATUS</span><span class="signal">● LIVE</span></div>
+      <div class="status-row"><span class="status-icon heart">♥</span><div class="status-label"><small>VITALITY</small><div class="meter"><i id="health-fill" style="width:92%"></i></div></div><b id="health-value">92</b></div>
+      <div class="status-row"><span class="status-icon bolt">ϟ</span><div class="status-label"><small>STAMINA</small><div class="meter stamina"><i id="stamina-fill" style="width:78%"></i></div></div><b id="stamina-value">78</b></div>
+      <div class="status-row"><span class="status-icon danger">◈</span><div class="status-label"><small>DANGER TENSION</small><div class="meter danger-meter"><i id="danger-fill" style="width:24%"></i></div></div><b id="danger-value">24</b></div>
+      <div class="bond-row"><span class="fox-avatar">✦</span><div><small>NOORI · COMPANION BOND</small><div class="bond-hearts" id="bond-hearts">♥ ♥ ♥ <span>♡ ♡</span></div></div><b id="bond-value">3/5</b></div>
+      <div class="objective"><span>◎</span><div><small>CURRENT OBJECTIVE</small><b id="objective-text">Reach the bridge marker</b></div><kbd>E</kbd></div>
+    </aside>
+
+    <div class="companion-callout" id="companion-callout"><span class="callout-spark">✦</span><span id="callout-text">Noori’s ears tilt toward the wind...</span></div>
+
+    <div class="bottom-left">
+      <div class="location"><span class="location-pin">⌖</span><span><b>ASHEN SPAN</b><small>ALT. 1,840 M · WESTERN APPROACH</small></span></div>
+      <button class="sound-button" id="sound-toggle"><span id="sound-icon">♫</span><span id="sound-label">SOUND ON</span></button>
+    </div>
+
+    <div class="bottom-center" id="choice-area">
+      <div class="choice-intro"><span class="choice-line"></span><span>THE BRIDGE IS LISTENING</span><span class="choice-line"></span></div>
+      <p class="choice-prompt" id="choice-prompt">The first stone groans beneath the storm. Noori looks back at you.</p>
+      <div class="choice-grid" id="choice-grid">
+        <button class="choice-card brave" data-choice="brave"><span class="choice-num">01 <kbd>1</kbd></span><span class="choice-icon">⚡</span><strong>Run the span</strong><small>BRAVE · RISKY</small><span class="choice-desc">Trust your footing. Beat the storm to the other side.</span><i class="choice-arrow">↗</i></button>
+        <button class="choice-card smart" data-choice="smart"><span class="choice-num">02 <kbd>2</kbd></span><span class="choice-icon">⌁</span><strong>Read the runes</strong><small>SMART · STEALTH</small><span class="choice-desc">Find the bridge’s rhythm before you take a step.</span><i class="choice-arrow">↗</i></button>
+        <button class="choice-card heart" data-choice="heart"><span class="choice-num">03 <kbd>3</kbd></span><span class="choice-icon">♡</span><strong>Ask Noori</strong><small>HEART · COMPANION</small><span class="choice-desc">Let your friend guide you through the dark.</span><i class="choice-arrow">↗</i></button>
+      </div>
+      <div class="choice-locked" id="choice-locked"><span>✦</span> Decision made. Your story continues when you are ready.</div>
+    </div>
+
+    <div class="controls-hint"><span class="keycap">W</span><span class="keycap">A</span><span class="keycap">S</span><span class="keycap">D</span><small>MOVE</small><span class="hint-divider"></span><span class="keycap wide">MOUSE</span><small>LOOK</small><span class="keycap">E</span><small>INTERACT</small></div>
+
+    <aside class="field-guide" id="field-guide" aria-hidden="true">
+      <button class="close-guide" id="close-guide" aria-label="Close field guide">×</button>
+      <p class="eyebrow">EXPEDITION DOSSIER <span>• V.01</span></p><h2>Field Guide</h2><p class="guide-intro">A little light goes a long way. Know what you carry into the dark.</p>
+      <div class="guide-section"><h3>VISUAL LANGUAGE</h3><p><b>Sanctuary</b> · honeyed amber, coral, candle-gold point lights.<br><b>Shadow Ridge</b> · indigo dusk, teal fog, lightning-cut slate.</p><p>Stylized semi-real 3D, crisp silhouettes, procedural stonework, wet sheen, drifting embers, motes, and storm-cloud movement.</p></div>
+      <div class="guide-section"><h3>LIGHT & LENS</h3><p>Lantern bloom, soft character rim light, volumetric-style god rays, distance fog, storm flashes and rain reflections. Third-person spring-damped follow camera with gentle danger shake and a slow-motion choice focus.</p></div>
+      <div class="guide-section"><h3>TRAVEL & PLAY</h3><p><kbd>W A S D</kbd> Move · <kbd>Mouse</kbd> Look · <kbd>Shift</kbd> Sprint · <kbd>E</kbd> Interact<br><kbd>Q</kbd> Call Noori · <kbd>1 2 3</kbd> Choose · <kbd>G</kbd> Field Guide</p><p>Arrow keys move too. On touch screens, drag the world to look and use the on-screen stick.</p></div>
+      <div class="guide-section"><h3>SOUND DESIGN</h3><p>Original synthesized ambience layers soft piano over wind, distant thunder and low suspense pulses. Spatial cues mark hazards; Noori answers with warm chimes. Toggle sound from the field.</p></div>
+      <div class="guide-foot"><span>PG ADVENTURE-THRILLER</span><span>NO GORE · JUST GUTS</span></div>
+    </aside>
+
+    <div class="toast" id="toast" role="status"></div>
+    <div class="touch-controls" id="touch-controls"><div class="touch-stick" id="touch-stick"><span>✥</span></div><button id="touch-interact">E<br><small>ACT</small></button><button id="touch-call">Q<br><small>CALL</small></button></div>
+    <div class="loading" id="loading"><div class="loading-sigil">✳</div><p>LIGHTING THE WAY</p><span>ASHEN SPAN · DUSK</span></div>
+    <footer class="footer-note">A STORY OF SMALL LIGHTS & BIG BRAVERY <span>·</span> PG ADVENTURE-THRILLER</footer>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
