@@ -1,0 +1,19 @@
+{
+  "name": "Real City Crime – The Underworld",
+  "short_name": "RCC Underworld",
+  "description": "An original open-world crime saga set in Nova City. Play as Aryan Khan and take back what Moreno Holdings stole.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "any",
+  "background_color": "#05080d",
+  "theme_color": "#0b1017",
+  "categories": ["games", "action"],
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1017" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Real City Crime – The Underworld</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <script type="module" crossorigin src="./assets/index-CaZ7FQX8.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-P0uI_hrB.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game" aria-label="Real City Crime game view"></canvas>
+      <div id="grain"></div>
+      <div id="vignette"></div>
+
+      <!-- ============================== HUD ============================== -->
+      <div id="hud" class="hidden">
+        <div class="hud-tl">
+          <div class="minimap-ring">
+            <canvas id="minimap" width="440" height="440"></canvas>
+            <div class="minimap-n">N</div>
+            <div class="minimap-time" id="hud-time">16:00</div>
+          </div>
+          <div class="loc-row">
+            <span class="loc-dot" id="hud-tod-dot"></span>
+            <span id="hud-location">Khan Family Home</span>
+          </div>
+          <div class="mission-panel" id="mission-panel">
+            <div class="mission-kicker" id="mission-chapter">CHAPTER 1 · HOMECOMING</div>
+            <div class="mission-title" id="mission-title">Homecoming</div>
+            <ul class="mission-objectives" id="mission-objectives"></ul>
+            <div class="mission-distance" id="mission-distance"></div>
+          </div>
+        </div>
+
+        <div class="hud-tr">
+          <div class="hud-chip money-chip"><span class="money-sign">$</span><span id="hud-money">0</span></div>
+          <div class="wanted" id="hud-wanted" hidden>
+            <span class="wanted-label">WANTED</span>
+            <div class="stars" id="hud-stars"></div>
+          </div>
+          <div class="hud-row">
+            <button class="hud-icon-btn" id="btn-audio" title="Toggle audio" aria-label="Toggle audio">
+              <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>
+            </button>
+            <button class="hud-icon-btn" id="btn-phone" title="Phone &amp; menu (Esc)" aria-label="Open phone and menu">
+              <svg viewBox="0 0 24 24"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 2v14h10V4H7zm3 15.2h4v1.2h-4z"/></svg>
+            </button>
+          </div>
+          <div class="heat-bar" id="hud-heat" hidden><span>HEAT</span><div class="heat-track"><i id="hud-heat-fill"></i></div></div>
+        </div>
+
+        <div class="hud-bl">
+          <div class="vital">
+            <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.7-9.6-9.1C.8 8.4 3.1 4.5 7 4.5c2 0 3.6 1 5 2.8 1.4-1.8 3-2.8 5-2.8 3.9 0 6.2 3.9 4.6 7.4C19.5 16.3 12 21 12 21z"/></svg>
+            <div class="vital-track"><i id="hud-health-fill"></i></div>
+          </div>
+          <div class="vital stamina">
+            <svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>
+            <div class="vital-track"><i id="hud-stamina-fill"></i></div>
+          </div>
+        </div>
+
+        <div class="hud-br" id="speedo" hidden>
+          <div class="speedo-name" id="speedo-name">KHAN SEDAN</div>
+          <div class="speedo-row">
+            <div class="speedo-num" id="speedo-num">0</div>
+            <div class="speedo-unit">KM/H</div>
+            <div class="speedo-gear" id="speedo-gear">D</div>
+          </div>
+          <div class="speedo-track"><i id="speedo-fill"></i></div>
+          <div class="speedo-hint">SPACE · HANDBRAKE &nbsp;·&nbsp; F · EXIT</div>
+        </div>
+
+        <div id="prompt" class="prompt hidden">
+          <span class="key" id="prompt-key">E</span>
+          <span id="prompt-text">Interact</span>
+        </div>
+
+        <div id="banner" class="banner hidden">
+          <div class="banner-kicker" id="banner-kicker">MISSION PASSED</div>
+          <div class="banner-title" id="banner-title">Homecoming</div>
+          <div class="banner-sub" id="banner-sub"></div>
+        </div>
+
+        <div id="toasts"></div>
+
+        <div id="dialogue" class="dialogue hidden">
+          <div class="dialogue-card">
+            <div class="dialogue-head">
+              <span class="dialogue-dot" id="dialogue-dot"></span>
+              <span class="dialogue-name" id="dialogue-name">Daniel</span>
+              <span class="dialogue-role" id="dialogue-role"></span>
+            </div>
+            <div class="dialogue-text" id="dialogue-text"></div>
+            <div class="dialogue-foot">
+              <span class="dialogue-options" id="dialogue-options"></span>
+              <span class="dialogue-next" id="dialogue-next"><b>E</b> / Tap to continue</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Touch controls -->
+        <div id="touch-layer" class="hidden">
+          <div id="look-zone"></div>
+          <div id="joystick">
+            <div id="joy-base"><div id="joy-knob"></div></div>
+          </div>
+          <div class="touch-buttons">
+            <button id="tb-jump" class="tbtn small" aria-label="Jump">
+              <svg viewBox="0 0 24 24"><path d="M12 4l7 8h-4v8H9v-8H5z"/></svg>
+            </button>
+            <button id="tb-run" class="tbtn small" aria-label="Sprint">
+              <svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>
+            </button>
+            <button id="tb-interact" class="tbtn action" aria-label="Interact"><span id="tb-interact-label">E</span></button>
+            <button id="tb-exit" class="tbtn small car" aria-label="Enter or exit vehicle" hidden>
+              <svg viewBox="0 0 24 24"><path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11v7h-2v-2H7v2H5v-7zm2.2-1h9.6l-1-3H8.2l-1 3zM7.5 15a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5zm9 0a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5z"/></svg>
+            </button>
+          </div>
+          <button id="tb-menu" class="tbtn tiny" aria-label="Menu">
+            <svg viewBox="0 0 24 24"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- ============================== TITLE ============================== -->
+      <div id="title" class="screen">
+        <div class="title-shade"></div>
+        <div class="title-inner">
+          <div class="title-brand">
+            <div class="brand-line"></div>
+            <div class="brand-kicker">AN ORIGINAL NOVA CITY CRIME SAGA</div>
+            <h1 class="logo">
+              <span class="logo-top">REAL CITY</span>
+              <span class="logo-mid">CRIME</span>
+            </h1>
+            <div class="logo-sub"><span>THE</span> UNDERWORLD</div>
+            <p class="title-tagline">Aryan Khan is back on the streets of Nova City. His father is gone, the garage is in debt, and Moreno Holdings owns the truth. Take it back — one block at a time.</p>
+          </div>
+          <div class="title-actions">
+            <button id="btn-continue" class="btn primary hidden">CONTINUE</button>
+            <button id="btn-start" class="btn primary">START STORY</button>
+            <button id="btn-howto" class="btn ghost">HOW TO PLAY</button>
+            <div class="title-meta">
+              <label class="quality-pick">GRAPHICS
+                <select id="title-quality">
+                  <option value="low">LOW · mobile</option>
+                  <option value="medium">MEDIUM</option>
+                  <option value="high">HIGH</option>
+                </select>
+              </label>
+              <span class="title-version">v1.0 · NOVA CITY · 1 PLAYER</span>
+            </div>
+          </div>
+        </div>
+        <div class="title-foot">
+          <span>NOVA CITY — 25 BLOCKS · 5 DISTRICTS</span>
+          <span class="title-foot-mid">ORIGINAL IP · BUILT WITH THREE.JS</span>
+          <span id="title-saveinfo"></span>
+        </div>
+      </div>
+
+      <!-- ============================== LOADING ============================== -->
+      <div id="loading" class="screen">
+        <div class="loading-inner">
+          <div class="loading-logo"><span>REAL CITY</span><b>CRIME</b></div>
+          <div class="loading-sub">THE UNDERWORLD</div>
+          <div class="loading-bar"><i id="loading-fill"></i></div>
+          <div class="loading-row">
+            <span id="loading-text">Waking up Nova City…</span>
+            <span id="loading-pct">0%</span>
+          </div>
+          <div class="loading-tip" id="loading-tip">Tip: Sprint with Shift. On touch, hold the sprint button.</div>
+        </div>
+      </div>
+
+      <!-- ============================== HOW TO PLAY ============================== -->
+      <div id="howto" class="modal hidden">
+        <div class="modal-card">
+          <div class="modal-head">
+            <div>
+              <div class="modal-kicker">FIELD MANUAL</div>
+              <h2>How to play</h2>
+            </div>
+            <button class="modal-close" data-close="howto">✕</button>
+          </div>
+          <div class="howto-grid">
+            <div>
+              <h3>On foot</h3>
+              <p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · Mouse look · Click to lock cursor</p>
+              <p><kbd>Shift</kbd> sprint · <kbd>Space</kbd> jump · <kbd>E</kbd> interact / talk / enter door</p>
+              <p><kbd>F</kbd> enter or exit a car · <kbd>Tab</kbd> or <kbd>Esc</kbd> phone &amp; menu</p>
+            </div>
+            <div>
+              <h3>Behind the wheel</h3>
+              <p><kbd>W</kbd> accelerate · <kbd>S</kbd> brake / reverse · <kbd>A</kbd><kbd>D</kbd> steer</p>
+              <p><kbd>Space</kbd> handbrake · <kbd>E</kbd> / <kbd>F</kbd> exit the vehicle</p>
+              <p>Take any car in Nova City — the Khan Sedan at home, or any parked car you find on the streets. Follow the gold marker on your minimap to your objective.</p>
+            </div>
+            <div>
+              <h3>Touch controls</h3>
+              <p>Left thumb — joystick. Right thumb — drag to look.</p>
+              <p>Buttons: jump, sprint, interact (context) and enter / exit vehicle.</p>
+              <p>Use the phone button for the map, mission log, time of day, settings and saving.</p>
+            </div>
+            <div>
+              <h3>Survival in Nova City</h3>
+              <p>Stamina drains while sprinting and refills when you slow down. Health and stamina recover at Café Nova — order a coffee at the counter.</p>
+              <p>Money comes from completing story missions and collecting the three workshop tools inside Khan Motors. Save from the phone menu.</p>
+              <p>Your progress autosaves to this browser / device every 30 seconds and whenever you enter or leave a car.</p>
+            </div>
+          </div>
+          <button class="btn primary modal-ok" data-close="howto">GOT IT</button>
+        </div>
+      </div>
+
+      <!-- ============================== PAUSE / PHONE ============================== -->
+      <div id="pause" class="modal hidden">
+        <div class="pause-card">
+          <div class="pause-side">
+            <div class="pause-brand"><span>RCC</span><b>THE UNDERWORLD</b></div>
+            <nav class="pause-nav" id="pause-nav">
+              <button class="active" data-tab="map">Map</button>
+              <button data-tab="missions">Missions</button>
+              <button data-tab="stats">Profile</button>
+              <button data-tab="settings">Settings</button>
+            </nav>
+            <div class="pause-side-foot">
+              <button id="btn-resume" class="btn primary small">RESUME</button>
+              <button id="btn-save" class="btn ghost small">SAVE GAME</button>
+              <button id="btn-quit" class="btn ghost small">TITLE SCREEN</button>
+            </div>
+          </div>
+          <div class="pause-main">
+            <div class="pause-head">
+              <div>
+                <div class="modal-kicker" id="pause-kicker">PHONE · MAP</div>
+                <h2 id="pause-title">Nova City</h2>
+              </div>
+              <button class="modal-close" id="pause-close">✕</button>
+            </div>
+            <div class="pause-panel" id="tab-map">
+              <div class="map-wrap"><canvas id="bigmap" width="1040" height="780"></canvas></div>
+              <div class="map-legend">
+                <span><i class="lg gold"></i>Active objective</span>
+                <span><i class="lg green"></i>Safehouses &amp; hangouts</span>
+                <span><i class="lg cyan"></i>Contacts</span>
+                <span><i class="lg red"></i>NCPD patrols</span>
+                <span><i class="lg white"></i>Your vehicles</span>
+              </div>
+            </div>
+            <div class="pause-panel hidden" id="tab-missions">
+              <div class="missions-wrap" id="missions-list"></div>
+            </div>
+            <div class="pause-panel hidden" id="tab-stats">
+              <div class="stats-wrap" id="stats-wrap"></div>
+            </div>
+            <div class="pause-panel hidden" id="tab-settings">
+              <div class="settings-wrap">
+                <div class="set-group">
+                  <h3>Graphics</h3>
+                  <div class="seg" id="set-quality">
+                    <button data-v="low">Low</button><button data-v="medium">Medium</button><button data-v="high">High</button>
+                  </div>
+                  <p class="set-hint">Low disables dynamic shadows and bloom for 4 GB Android devices. Medium uses 1× resolution with 1024 shadows. High adds bloom and sharper shadows.</p>
+                </div>
+                <div class="set-group">
+                  <h3>Audio</h3>
+                  <div class="set-line"><label>Master volume</label><input type="range" id="set-volume" min="0" max="100" value="70" /></div>
+                  <div class="set-line"><label>Engine &amp; radio</label><input type="range" id="set-radio" min="0" max="100" value="70" /></div>
+                </div>
+                <div class="set-group">
+                  <h3>Camera</h3>
+                  <div class="set-line"><label>Look sensitivity</label><input type="range" id="set-sens" min="20" max="200" value="100" /></div>
+                  <div class="set-line"><label>Invert Y</label><button class="toggle" id="set-invert" data-on="0"><i></i></button></div>
+                </div>
+                <div class="set-group">
+                  <h3>Time of day</h3>
+                  <div class="seg" id="set-time">
+                    <button data-h="7">Dawn</button><button data-h="13">Noon</button><button data-h="17.6">Dusk</button><button data-h="22.5">Night</button>
+                  </div>
+                  <p class="set-hint">Nova City runs a full day &amp; night cycle. Jump to a moment to see the city lights.</p>
+                </div>
+                <div class="set-group">
+                  <h3>Controls reference</h3>
+                  <p class="set-hint">On foot — WASD move · Shift sprint · Space jump · E interact · F vehicle. Driving — W/S throttle &amp; brake · A/D steer · Space handbrake · F exit. Touch — joystick, drag-to-look, context buttons.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="fade"></div>
+    </div>
+  </body>
+</html>
