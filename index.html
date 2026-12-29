@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#101a25">
+<title>Nova City — The Return</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="game"><canvas id="world"></canvas>
+<div class="vignette"></div>
+<header class="topbar"><div class="brand"><span class="brand-mark">N</span><div><b>NOVA CITY</b><small>THE RETURN</small></div></div><div class="chapter"><span>CHAPTER 01</span><b>HOMECOMING</b></div><div class="top-right"><div class="wallet"><span>◈</span> $<strong id="money">420</strong></div><button id="phoneButton" class="icon-button" aria-label="Open phone">▣</button><button id="pauseButton" class="icon-button" aria-label="Pause">Ⅱ</button></div></header>
+<aside class="mission-card"><div class="eyebrow"><i></i> STORY MISSION</div><h1 id="missionTitle">A Place to Begin</h1><p id="missionText">Find the old family garage. Some things are still worth saving.</p><div class="mission-progress"><span id="progressLabel">0 / 3</span><div><i id="progressBar"></i></div></div></aside>
+<div class="location"><span class="pin">⌖</span><div><b id="districtName">OLD HARBOR</b><small id="streetName">CEDAR ROW · 09:42 AM</small></div></div>
+<div class="minimap"><canvas id="map" width="190" height="190"></canvas><div class="map-label">N</div><span class="map-player"></span></div>
+<div class="status"><div class="health-icon">+</div><div class="health-track"><i></i></div><span>100</span></div>
+<div id="objectiveToast" class="toast"><span>✦</span><b>NEW OBJECTIVE</b><small>Walk to the garage</small></div>
+<div id="interactPrompt" class="interact-prompt hidden"><span class="key">E</span><span id="interactLabel">INTERACT</span></div>
+<div class="controls">
+<div class="left-controls"><div id="joystick" class="joystick"><div class="joy-ring"><div class="joy-knob"></div></div></div><span class="control-caption">MOVE</span></div>
+<div class="right-controls"><button id="runButton" class="round-action"><span>»</span><small>SPRINT</small></button><button id="jumpButton" class="round-action"><span>↑</span><small>JUMP</small></button><button id="actionButton" class="primary-action"><span>↗</span><small>ENTER</small></button></div>
+</div>
+<div class="vehicle-controls hidden" id="vehicleControls"><div class="steer"><button data-drive="left">◀</button><button data-drive="right">▶</button></div><div class="pedals"><button data-drive="brake">BRAKE</button><button class="accelerate" data-drive="gas">GAS <span>▲</span></button></div><button class="exit-car" id="exitCar">EXIT VEHICLE</button></div>
+<footer><span>◉ <b>WASD</b> MOVE</span><span><b>SHIFT</b> SPRINT</span><span><b>E</b> INTERACT</span><span><b>SPACE</b> JUMP</span><span class="sound-indicator">♫ &nbsp; NOVA FM · 88.4</span></footer>
+<div id="dialogue" class="dialogue hidden"><div class="speaker-avatar">D</div><div><small id="speakerRole">OLD FRIEND</small><b id="speakerName">DANIEL REYES</b><p id="dialogueText"></p><button id="dialogueNext">CONTINUE <span>↗</span></button></div><div class="dialogue-count">01 <i>/ 03</i></div></div>
+<div id="phone" class="phone hidden"><div class="phone-shell"><div class="phone-top"><span>9:42</span><span>●●● ▰</span></div><div class="phone-head"><small>NOVA OS</small><button id="closePhone">×</button></div><div class="phone-greeting">Good morning,<br><b>Aryan.</b></div><div class="phone-grid"><button><i>⌖</i><span>Map</span></button><button><i>◉</i><span>Contacts</span></button><button><i>✉</i><span>Messages</span></button><button><i>▤</i><span>Missions</span></button><button><i>⌂</i><span>Garage</span></button><button><i>◷</i><span>Stats</span></button></div><div class="phone-note"><small>MISSION UPDATE</small><b>A Place to Begin</b><span>Find the old family garage.</span></div><div class="phone-dock"><span>◉</span><span>⌖</span><span>▤</span><span>⚙</span></div></div></div>
+<div id="pauseScreen" class="pause-screen hidden"><div class="pause-panel"><span class="eyebrow">NOVA CITY · 09:42</span><h2>Take a breath.</h2><p>The city is still here when you're ready.</p><button id="resumeButton">RETURN TO THE CITY <span>↗</span></button><button id="timeButton">TOGGLE DAY / NIGHT</button><small>WASD / ARROWS TO MOVE · E TO INTERACT · M TOGGLE PHONE</small></div></div>
+<div id="fade" class="fade"></div>
+</div>
+<script type="module" src="game.js"></script>
+</body></html>
