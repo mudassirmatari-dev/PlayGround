@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#111715" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <title>REAL CITY CRIME — Harborlight</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="game" aria-label="Harborlight open world game"></canvas>
+    <div class="world-vignette"></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">R</span><div><b>REAL CITY</b><small>HARBORLIGHT • DISTRICT 01</small></div></div>
+      <div class="top-center"><span class="live-dot"></span><span id="district-label">OLD QUARTER</span><i></i><span id="clock">08:42</span><i></i><span id="weather">CLEAR</span></div>
+      <div class="top-actions"><button class="icon-btn" id="sound-toggle" title="Toggle sound">♫</button><button class="icon-btn" id="pause-btn" title="Pause">Ⅱ</button></div>
+    </header>
+    <section class="hud-left">
+      <div class="player-card"><div class="avatar">JM</div><div class="player-copy"><b>JAX MERCER</b><span>RANK <strong id="rank">01</strong> <span class="xp-track"><i id="xp-fill"></i></span></span></div><button id="save-btn" class="save-btn">SAVE</button></div>
+      <div class="status-card">
+        <div class="stat-row"><span>HEALTH</span><b id="health-value">100</b></div><div class="bar health"><i id="health-bar"></i></div>
+        <div class="stat-row armor-row"><span>ARMOR</span><b id="armor-value">25</b></div><div class="bar armor"><i id="armor-bar"></i></div>
+        <div class="stat-row stamina-row"><span>STAMINA</span><b id="stamina-value">100</b></div><div class="bar stamina"><i id="stamina-bar"></i></div>
+      </div>
+      <div id="wanted" class="wanted" aria-label="Wanted level"><span>HEAT</span><b>☆☆☆☆☆</b></div>
+      <div id="mission-card" class="mission-card"><div class="mission-head"><span class="mission-icon">◈</span><span id="mission-type">STORY • THE FIRST RUN</span></div><h2 id="mission-title">A Favor for Frankie</h2><p id="mission-desc">Head to the pier and pick up the package. Keep it quiet.</p><div class="mission-foot"><span id="mission-distance">OBJECTIVE • 420 M</span><span id="mission-reward">+$350</span></div></div>
+      <div id="toast" class="toast"></div>
+    </section>
+    <section class="hud-right">
+      <div class="cash-card"><span>AVAILABLE CASH</span><b>$<strong id="cash">1,250</strong></b><small>HARBOR CREDIT UNION</small></div>
+      <div class="map-wrap"><div class="map-label">HARBORLIGHT <span>GPS</span></div><canvas id="minimap" width="220" height="220"></canvas><div class="map-coords" id="coords">N 04 • E 12</div></div>
+      <div id="vehicle-hud" class="vehicle-hud"><div><span>GROUND SPEED</span><b><strong id="speed">000</strong><small> KM/H</small></b></div><div class="fuel"><span>FUEL</span><i><b id="fuel-bar"></b></i><strong id="fuel-value">82%</strong></div></div>
+    </section>
+    <div id="interaction-prompt" class="interaction-prompt"><kbd>E</kbd><span>ENTER VEHICLE</span></div>
+    <div id="center-notice" class="center-notice"><span>✦</span><b>HARBORLIGHT</b><small>A CITY THAT NEVER FORGETS</small></div>
+    <div id="crosshair" class="crosshair"><i></i><b></b></div>
+    <div class="bottom-bar"><div class="controls-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>MOVE</span><kbd>SHIFT</kbd><span>SPRINT</span><kbd>SPACE</kbd><span>JUMP / BRAKE</span><kbd>E</kbd><span>INTERACT</span></div><div class="bottom-right"><span class="system-status"><i></i> CITY SERVICES ONLINE</span><button id="help-btn" class="help-btn">?</button></div></div>
+    <div id="start-overlay" class="overlay"><div class="intro-card"><div class="intro-eyebrow"><span></span> A HARBORLIGHT STORY</div><h1>THE CITY<br/><em>IS YOURS.</em></h1><p>Find your way through the city. Make the right connections. Don't let the wrong people notice.</p><button id="play-btn" class="play-btn">ENTER HARBORLIGHT <span>→</span></button><div class="intro-meta"><span>OPEN WORLD • STORY MODE</span><span>WASD TO MOVE · E TO INTERACT</span></div></div><div class="intro-side"><span>01 / 10</span><i></i><b>OLD QUARTER</b><small>HARBOR DISTRICT</small></div></div>
+    <div id="pause-overlay" class="overlay hidden"><div class="pause-card"><span class="intro-eyebrow">HARBORLIGHT • PAUSED</span><h2>Take a breath.</h2><p>The city will still be here.</p><div class="settings-row"><span>GRAPHICS</span><select id="quality"><option value="low">Low • 4GB devices</option><option value="medium" selected>Medium</option><option value="high">High</option></select></div><div class="settings-row"><span>CAMERA</span><button id="camera-btn">FOLLOW</button></div><button id="resume-btn" class="play-btn">BACK TO THE CITY <span>→</span></button><button id="reset-btn" class="reset-btn">RESET SAVE DATA</button></div></div>
+    <div id="help-overlay" class="overlay hidden"><div class="help-card"><button class="close-btn" id="close-help">×</button><span class="intro-eyebrow">FIELD GUIDE</span><h2>Make your own way.</h2><div class="help-grid"><div><kbd>WASD</kbd><span>Move / steer</span></div><div><kbd>SHIFT</kbd><span>Sprint</span></div><div><kbd>SPACE</kbd><span>Jump / handbrake</span></div><div><kbd>E</kbd><span>Enter / exit / interact</span></div><div><kbd>F</kbd><span>Talk / use</span></div><div><kbd>R</kbd><span>Call roadside assistance</span></div><div><kbd>Q</kbd><span>Quick melee</span></div><div><kbd>DRAG</kbd><span>Look around</span></div></div><p>Drive into the glowing marker to advance the story. The city saves your progress automatically.</p></div></div>
+    <div id="mobile-controls" class="mobile-controls"><div id="stick-zone" class="stick-zone"><div class="stick-base"><div class="stick-knob"></div></div></div><div class="mobile-actions"><button data-action="jump">↑</button><button data-action="sprint">RUN</button><button data-action="interact">E</button><button data-action="attack">HIT</button><button data-action="brake">■</button></div></div>
+  </main>
+  <script type="module" src="./src/game.js"></script>
+</body>
+</html>
